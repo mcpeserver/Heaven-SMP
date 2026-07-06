@@ -1,0 +1,47 @@
+export const siteConfig = {
+  name: "Heaven SMP",
+  domain: "heavensmp.my.id",
+  server: {
+    ip: "heavensmp.my.id",
+    port: "19132",
+    title: "Heaven SMP Minecraft Server",
+    description: "Server Minecraft bertema Celestial Fantasy dengan konsep Floating Island, Sky Kingdom, Divine Castle, dan Floating Kingdom.",
+  },
+  seo: {
+    title: "Heaven SMP - Official Landing Page Minecraft Server",
+    description: "Landing page resmi Heaven SMP. Server Minecraft bertema Celestial Fantasy, Sky Kingdom, Floating Island, dan Divine Castle. Gabung sekarang dengan IP: heavensmp.my.id, Port: 19132!",
+    keywords: [
+      "Heaven SMP",
+      "Minecraft Server",
+      "Minecraft Indonesia",
+      "Celestial Fantasy",
+      "Skyblock Indonesia",
+      "Floating Island Minecraft",
+      "Minecraft Sky Kingdom",
+      "RAN DEV",
+    ],
+    ogImage: "/og-image.webp",
+    logo: "/logo.png",
+    url: "https://heavensmp.my.id",
+  },
+  developer: {
+    name: "RAN DEV",
+    phone: "0895602592430",
+    phoneLink: "https://wa.me/62895602592430",
+    otherWebsitesLink: "https://sfl.gl/x2ic",
+  },
+  copyright: "© 2026 Heaven SMP. Hak Cipta Dilindungi.",
+  rules: [
+    "Dilarang toxic berlebihan",
+    "Dilarang promosi server lain",
+    "Dilarang berantem di grup",
+    "Dilarang kirim stiker 18+, jomok, atau gore",
+    "Dilarang mengirim link promosi atau tautan yang tidak relevan",
+  ],
+  rulesClosing: "Semoga betah bermain di Heaven SMP.",
+  navigation: [
+    { label: "Beranda", href: "#beranda" },
+    { label: "Rules", href: "#rules" },
+    { label: "Informasi Server", href: "#informasi-server" },
+  ],
+};

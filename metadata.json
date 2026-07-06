@@ -1,0 +1,6 @@
+{
+  "name": "Heaven SMP",
+  "description": "Landing page resmi server Minecraft Heaven SMP bertema Celestial Fantasy, Sky Kingdom, dan Floating Island.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
