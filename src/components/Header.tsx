@@ -63,7 +63,11 @@ export default function Header({ onCopyIp }: HeaderProps) {
             <a
               key={item.label}
               href={item.href}
-              className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors tracking-wide relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-sky-500 after:transition-all hover:after:w-full"
+              className={`text-sm tracking-wide relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-sky-500 after:transition-all hover:after:w-full transition-colors ${
+                isScrolled
+                  ? "font-medium text-slate-600 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400"
+                  : "font-semibold text-slate-800 dark:text-slate-900 hover:text-sky-600 dark:hover:text-sky-600"
+              }`}
             >
               {item.label}
             </a>
@@ -72,14 +76,24 @@ export default function Header({ onCopyIp }: HeaderProps) {
 
         {/* IP Copy Section and Quick Actions (Desktop) */}
         <div className="hidden md:flex items-center gap-4">
-          <div className="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-1.5 flex items-center gap-2">
-            <span className="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <div
+            className={`border rounded-lg px-3 py-1.5 flex items-center gap-2 transition-all ${
+              isScrolled
+                ? "bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-300"
+                : "bg-white/70 dark:bg-white/80 border-sky-200/50 text-slate-800 dark:text-slate-950 backdrop-blur-sm shadow-sm"
+            }`}
+          >
+            <span className="font-mono text-xs font-semibold">
               {siteConfig.server.ip}
             </span>
             <button
               id="header-copy-btn"
               onClick={handleCopyClick}
-              className="text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 p-1 hover:bg-white dark:hover:bg-slate-700/50 rounded transition-all focus:outline-none focus:ring-2 focus:ring-sky-400"
+              className={`p-1 rounded transition-all focus:outline-none focus:ring-2 focus:ring-sky-400 ${
+                isScrolled
+                  ? "text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-white dark:hover:bg-slate-700/50"
+                  : "text-slate-600 dark:text-slate-800 hover:text-sky-600 dark:hover:text-sky-600 hover:bg-white/60"
+              }`}
               title="Salin IP Server"
             >
               {copied ? (
@@ -96,7 +110,11 @@ export default function Header({ onCopyIp }: HeaderProps) {
           <button
             id="mobile-copy-ip-btn"
             onClick={handleCopyClick}
-            className="p-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400"
+            className={`p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 transition-all ${
+              isScrolled
+                ? "bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-300"
+                : "bg-white/70 dark:bg-white/80 border-sky-200/50 text-slate-800 dark:text-slate-950 backdrop-blur-sm"
+            }`}
             title="Salin IP"
           >
             {copied ? (
@@ -109,7 +127,11 @@ export default function Header({ onCopyIp }: HeaderProps) {
           <button
             id="mobile-menu-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-400 rounded-lg"
+            className={`p-2 focus:outline-none focus:ring-2 focus:ring-sky-400 rounded-lg transition-colors ${
+              isScrolled
+                ? "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                : "text-slate-800 dark:text-slate-900 hover:text-slate-950 dark:hover:text-slate-950"
+            }`}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
